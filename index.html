@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a Python - Presentación Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .slide {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        .code-block {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-left: 4px solid #3b82f6;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .python-icon {
+            background: linear-gradient(135deg, #3776ab 0%, #ffd43b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .tech-pattern {
+            background-image: 
+                radial-gradient(circle at 25px 25px, rgba(255,255,255,0.1) 2px, transparent 0),
+                radial-gradient(circle at 75px 75px, rgba(255,255,255,0.1) 2px, transparent 0);
+            background-size: 100px 100px;
+        }
+        
+        .interactive-code {
+            transition: all 0.3s ease;
+        }
+        
+        .interactive-code:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .slide-enter {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .pulse-icon {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navegación -->
+    <nav class="fixed top-0 left-0 right-0 bg-white shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="text-2xl python-icon font-bold">🐍</div>
+                    <span class="text-xl font-semibold text-gray-800">Introducción a Python</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="previousSlide()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                        ← Anterior
+                    </button>
+                    <span id="slideCounter" class="text-gray-600 font-medium">1 / 8</span>
+                    <button onclick="nextSlide()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                        Siguiente →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Slide 1: Portada -->
+    <div class="slide active" id="slide1">
+        <div class="gradient-bg tech-pattern min-h-screen flex items-center justify-center">
+            <div class="text-center text-white px-8">
+                <div class="mb-8">
+                    <div class="text-8xl mb-4 pulse-icon">🐍</div>
+                    <h1 class="text-6xl font-bold mb-4">Introducción a Python</h1>
+                    <p class="text-2xl opacity-90 mb-8">El lenguaje de programación más versátil del mundo</p>
+                </div>
+                <div class="flex justify-center space-x-8 text-4xl opacity-80">
+                    <span>💻</span>
+                    <span>🔬</span>
+                    <span>🤖</span>
+                    <span>📊</span>
+                    <span>🌐</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: ¿Qué es Python? -->
+    <div class="slide" id="slide2">
+        <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 pt-20 px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-5xl font-bold text-center text-gray-800 mb-12">¿Qué es Python? 🐍</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="bg-white rounded-2xl p-8 shadow-xl">
+                            <h3 class="text-2xl font-semibold text-blue-600 mb-6">Definición</h3>
+                            <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                Python es un <strong>lenguaje de programación interpretado</strong>, de alto nivel y fácil de aprender. 
+                                Su sintaxis clara y legible lo convierte en la elección perfecta tanto para principiantes como para expertos.
+                            </p>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🌐</span>
+                                    <span class="text-gray-700">Desarrollo Web</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">📊</span>
+                                    <span class="text-gray-700">Ciencia de Datos</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">⚙️</span>
+                                    <span class="text-gray-700">Automatización</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🤖</span>
+                                    <span class="text-gray-700">Inteligencia Artificial</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="code-block rounded-2xl p-6 text-white interactive-code">
+                            <div class="flex items-center mb-4">
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <span class="ml-4 text-gray-300">ejemplo.py</span>
+                            </div>
+                            <pre class="text-sm"><code># ¡Hola Mundo en Python!
+print("¡Hola, mundo!")
+
+# Así de simple es Python
+nombre = "Estudiante"
+edad = 16
+print(f"Hola {nombre}, tienes {edad} años")
+
+# Matemáticas básicas
+resultado = 10 + 5 * 2
+print(f"El resultado es: {resultado}")</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Historia y Creador -->
+    <div class="slide" id="slide3">
+        <div class="min-h-screen bg-gradient-to-br from-purple-50 to-pink-100 pt-20 px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-5xl font-bold text-center text-gray-800 mb-12">Historia y Creador 📚</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-8 shadow-xl text-center">
+                        <div class="text-6xl mb-4">👨‍💻</div>
+                        <h3 class="text-2xl font-semibold text-purple-600 mb-4">Creador</h3>
+                        <p class="text-gray-700 mb-4"><strong>Guido van Rossum</strong></p>
+                        <p class="text-sm text-gray-600">Programador holandés que creó Python en 1991</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl text-center">
+                        <div class="text-6xl mb-4">🎭</div>
+                        <h3 class="text-2xl font-semibold text-purple-600 mb-4">Origen del Nombre</h3>
+                        <p class="text-gray-700 mb-4"><strong>Monty Python</strong></p>
+                        <p class="text-sm text-gray-600">Nombrado por el grupo cómico británico "Monty Python's Flying Circus"</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl text-center">
+                        <div class="text-6xl mb-4">🚀</div>
+                        <h3 class="text-2xl font-semibold text-purple-600 mb-4">Evolución</h3>
+                        <p class="text-gray-700 mb-4"><strong>1991 - 2024</strong></p>
+                        <p class="text-sm text-gray-600">De un proyecto personal a uno de los lenguajes más populares del mundo</p>
+                    </div>
+                </div>
+                <div class="mt-12 bg-white rounded-2xl p-8 shadow-xl">
+                    <h3 class="text-2xl font-semibold text-center text-purple-600 mb-6">Línea de Tiempo</h3>
+                    <div class="flex justify-between items-center">
+                        <div class="text-center">
+                            <div class="w-4 h-4 bg-purple-500 rounded-full mx-auto mb-2"></div>
+                            <p class="font-semibold">1991</p>
+                            <p class="text-sm text-gray-600">Primera versión</p>
+                        </div>
+                        <div class="flex-1 h-1 bg-purple-200 mx-4"></div>
+                        <div class="text-center">
+                            <div class="w-4 h-4 bg-purple-500 rounded-full mx-auto mb-2"></div>
+                            <p class="font-semibold">2000</p>
+                            <p class="text-sm text-gray-600">Python 2.0</p>
+                        </div>
+                        <div class="flex-1 h-1 bg-purple-200 mx-4"></div>
+                        <div class="text-center">
+                            <div class="w-4 h-4 bg-purple-500 rounded-full mx-auto mb-2"></div>
+                            <p class="font-semibold">2008</p>
+                            <p class="text-sm text-gray-600">Python 3.0</p>
+                        </div>
+                        <div class="flex-1 h-1 bg-purple-200 mx-4"></div>
+                        <div class="text-center">
+                            <div class="w-4 h-4 bg-purple-500 rounded-full mx-auto mb-2"></div>
+                            <p class="font-semibold">2024</p>
+                            <p class="text-sm text-gray-600">Python 3.12+</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Características Principales -->
+    <div class="slide" id="slide4">
+        <div class="min-h-screen bg-gradient-to-br from-green-50 to-teal-100 pt-20 px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-5xl font-bold text-center text-gray-800 mb-12">Características Principales ⭐</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-shadow">
+                        <div class="text-5xl mb-4 text-center">📝</div>
+                        <h3 class="text-xl font-semibold text-green-600 mb-4 text-center">Sintaxis Simple</h3>
+                        <p class="text-gray-700 text-center">Fácil de leer y escribir, similar al inglés natural</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-shadow">
+                        <div class="text-5xl mb-4 text-center">🏗️</div>
+                        <h3 class="text-xl font-semibold text-green-600 mb-4 text-center">Alto Nivel</h3>
+                        <p class="text-gray-700 text-center">Abstrae los detalles complejos del hardware</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-shadow">
+                        <div class="text-5xl mb-4 text-center">🌍</div>
+                        <h3 class="text-xl font-semibold text-green-600 mb-4 text-center">Multiplataforma</h3>
+                        <p class="text-gray-700 text-center">Funciona en Windows, Mac, Linux y más</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-shadow">
+                        <div class="text-5xl mb-4 text-center">⚡</div>
+                        <h3 class="text-xl font-semibold text-green-600 mb-4 text-center">Interpretado</h3>
+                        <p class="text-gray-700 text-center">Ejecuta código línea por línea, ideal para pruebas</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-shadow">
+                        <div class="text-5xl mb-4 text-center">👥</div>
+                        <h3 class="text-xl font-semibold text-green-600 mb-4 text-center">Comunidad Activa</h3>
+                        <p class="text-gray-700 text-center">Millones de desarrolladores y recursos disponibles</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-shadow">
+                        <div class="text-5xl mb-4 text-center">📚</div>
+                        <h3 class="text-xl font-semibold text-green-600 mb-4 text-center">Librerías Extensas</h3>
+                        <p class="text-gray-700 text-center">Miles de librerías para cualquier necesidad</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Variables y Tipos de Datos -->
+    <div class="slide" id="slide5">
+        <div class="min-h-screen bg-gradient-to-br from-orange-50 to-red-100 pt-20 px-8">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-5xl font-bold text-center text-gray-800 mb-12">Variables y Tipos de Datos 📊</h2>
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-xl">
+                            <h3 class="text-2xl font-semibold text-orange-600 mb-4">🔢 Números</h3>
+                            <div class="code-block rounded-lg p-4 text-white text-sm">
+                                <pre><code># Enteros
+edad = 16
+año = 2024
+
+# Flotantes (decimales)
+altura = 1.75
+precio = 99.99</code></pre>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl">
+                            <h3 class="text-2xl font-semibold text-orange-600 mb-4">📝 Texto</h3>
+                            <div class="code-block rounded-lg p-4 text-white text-sm">
+                                <pre><code># Cadenas de texto
+nombre = "María"
+apellido = 'González'
+mensaje = "¡Hola mundo!"</code></pre>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl">
+                            <h3 class="text-2xl font-semibold text-orange-600 mb-4">✅ Booleanos</h3>
+                            <div class="code-block rounded-lg p-4 text-white text-sm">
+                                <pre><code># Verdadero o Falso
+es_estudiante = True
+tiene_mascota = False</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-xl">
+                            <h3 class="text-2xl font-semibold text-orange-600 mb-4">📋 Listas</h3>
+                            <div class="code-block rounded-lg p-4 text-white text-sm">
+                                <pre><code># Colección ordenada
+frutas = ["manzana", "banana", "naranja"]
+números = [1, 2, 3, 4, 5]
+mixta = ["Juan", 25, True]</code></pre>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl">
+                            <h3 class="text-2xl font-semibold text-orange-600 mb-4">📦 Tuplas</h3>
+                            <div class="code-block rounded-lg p-4 text-white text-sm">
+                                <pre><code># Colección inmutable
+coordenadas = (10, 20)
+colores_rgb = (255, 128, 0)</code></pre>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-xl">
+                            <h3 class="text-2xl font-semibold text-orange-600 mb-4">🗂️ Diccionarios</h3>
+                            <div class="code-block rounded-lg p-4 text-white text-sm">
+                                <pre><code># Pares clave-valor
+estudiante = {
+    "nombre": "Ana",
+    "edad": 17,
+    "curso": "4° ESO"
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Aplicaciones -->
+    <div class="slide" id="slide6">
+        <div class="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-100 pt-20 px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-5xl font-bold text-center text-gray-800 mb-12">Aplicaciones de Python 🚀</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all hover:scale-105">
+                        <div class="text-6xl mb-4 text-center">🌐</div>
+                        <h3 class="text-xl font-semibold text-indigo-600 mb-4 text-center">Desarrollo Web</h3>
+                        <p class="text-gray-700 text-center mb-4">Django, Flask, FastAPI</p>
+                        <p class="text-sm text-gray-600 text-center">Sitios web como Instagram, Spotify, YouTube</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all hover:scale-105">
+                        <div class="text-6xl mb-4 text-center">📊</div>
+                        <h3 class="text-xl font-semibold text-indigo-600 mb-4 text-center">Ciencia de Datos</h3>
+                        <p class="text-gray-700 text-center mb-4">Pandas, NumPy, Matplotlib</p>
+                        <p class="text-sm text-gray-600 text-center">Análisis de datos, visualización, estadísticas</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all hover:scale-105">
+                        <div class="text-6xl mb-4 text-center">🤖</div>
+                        <h3 class="text-xl font-semibold text-indigo-600 mb-4 text-center">Inteligencia Artificial</h3>
+                        <p class="text-gray-700 text-center mb-4">TensorFlow, PyTorch, Scikit-learn</p>
+                        <p class="text-sm text-gray-600 text-center">Machine Learning, Deep Learning, IA</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all hover:scale-105">
+                        <div class="text-6xl mb-4 text-center">⚙️</div>
+                        <h3 class="text-xl font-semibold text-indigo-600 mb-4 text-center">Automatización</h3>
+                        <p class="text-gray-700 text-center mb-4">Scripts, bots, tareas repetitivas</p>
+                        <p class="text-sm text-gray-600 text-center">Selenium, Beautiful Soup, requests</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all hover:scale-105">
+                        <div class="text-6xl mb-4 text-center">🎮</div>
+                        <h3 class="text-xl font-semibold text-indigo-600 mb-4 text-center">Videojuegos</h3>
+                        <p class="text-gray-700 text-center mb-4">Pygame, Panda3D</p>
+                        <p class="text-sm text-gray-600 text-center">Juegos 2D y 3D, prototipos rápidos</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all hover:scale-105">
+                        <div class="text-6xl mb-4 text-center">🔬</div>
+                        <h3 class="text-xl font-semibold text-indigo-600 mb-4 text-center">Investigación</h3>
+                        <p class="text-gray-700 text-center mb-4">Simulaciones, cálculos científicos</p>
+                        <p class="text-sm text-gray-600 text-center">SciPy, SymPy, Biopython</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Conclusión -->
+    <div class="slide" id="slide7">
+        <div class="min-h-screen bg-gradient-to-br from-teal-50 to-cyan-100 pt-20 px-8">
+            <div class="max-w-6xl mx-auto text-center">
+                <h2 class="text-5xl font-bold text-gray-800 mb-12">Conclusión 🎯</h2>
+                <div class="bg-white rounded-3xl p-12 shadow-2xl">
+                    <div class="text-8xl mb-8">🐍✨</div>
+                    <h3 class="text-3xl font-semibold text-teal-600 mb-8">¿Por qué elegir Python?</h3>
+                    <div class="grid md:grid-cols-3 gap-8 mb-12">
+                        <div class="text-center">
+                            <div class="text-4xl mb-4">🎓</div>
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2">Fácil de Aprender</h4>
+                            <p class="text-gray-600">Sintaxis clara y legible, perfecto para principiantes</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl mb-4">🚀</div>
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2">Muy Demandado</h4>
+                            <p class="text-gray-600">Uno de los lenguajes más buscados en el mercado laboral</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl mb-4">🌟</div>
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2">Versátil</h4>
+                            <p class="text-gray-600">Desde web hasta IA, Python lo puede hacer todo</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-2xl p-8">
+                        <h4 class="text-2xl font-bold mb-4">¡Tu viaje en Python comienza ahora!</h4>
+                        <p class="text-lg opacity-90">Con Python, puedes crear sitios web, analizar datos, desarrollar IA y mucho más. ¡Las posibilidades son infinitas!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Actividades Prácticas -->
+    <div class="slide" id="slide8">
+        <div class="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 pt-20 px-8">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-5xl font-bold text-center text-gray-800 mb-12">Actividades Prácticas 💻</h2>
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Actividad 1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-semibold text-yellow-600 mb-4">📝 Actividad 1: Variables Personales</h3>
+                        <p class="text-gray-700 mb-4">Crea variables para tu nombre y edad, luego muéstralas:</p>
+                        <div class="code-block rounded-lg p-4 text-white text-sm mb-4">
+                            <pre><code>nombre = "Tu nombre aquí"
+edad = 16
+print(f"Hola, soy {nombre} y tengo {edad} años")</code></pre>
+                        </div>
+                        <button onclick="runActivity1()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition-colors">
+                            ▶️ Ejecutar Ejemplo
+                        </button>
+                        <div id="output1" class="mt-4 p-3 bg-gray-100 rounded-lg hidden"></div>
+                    </div>
+
+                    <!-- Actividad 2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-semibold text-yellow-600 mb-4">➕ Actividad 2: Suma de Números</h3>
+                        <p class="text-gray-700 mb-4">Programa que sume dos números:</p>
+                        <div class="code-block rounded-lg p-4 text-white text-sm mb-4">
+                            <pre><code>numero1 = 15
+numero2 = 25
+resultado = numero1 + numero2
+print(f"{numero1} + {numero2} = {resultado}")</code></pre>
+                        </div>
+                        <button onclick="runActivity2()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition-colors">
+                            ▶️ Ejecutar Ejemplo
+                        </button>
+                        <div id="output2" class="mt-4 p-3 bg-gray-100 rounded-lg hidden"></div>
+                    </div>
+
+                    <!-- Actividad 3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-semibold text-yellow-600 mb-4">📋 Actividad 3: Listas</h3>
+                        <p class="text-gray-700 mb-4">Crea una lista y muestra el segundo elemento:</p>
+                        <div class="code-block rounded-lg p-4 text-white text-sm mb-4">
+                            <pre><code>frutas = ["manzana", "banana", "naranja", "uva", "kiwi"]
+print(f"La segunda fruta es: {frutas[1]}")
+print(f"Todas las frutas: {frutas}")</code></pre>
+                        </div>
+                        <button onclick="runActivity3()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition-colors">
+                            ▶️ Ejecutar Ejemplo
+                        </button>
+                        <div id="output3" class="mt-4 p-3 bg-gray-100 rounded-lg hidden"></div>
+                    </div>
+
+                    <!-- Actividad 4 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl">
+                        <h3 class="text-xl font-semibold text-yellow-600 mb-4">👋 Actividad 4: Saludo Interactivo</h3>
+                        <p class="text-gray-700 mb-4">Programa que salude al usuario:</p>
+                        <div class="code-block rounded-lg p-4 text-white text-sm mb-4">
+                            <pre><code># Simulación de input del usuario
+nombre_usuario = "Ana"
+print(f"¡Hola {nombre_usuario}!")
+print("¡Bienvenido/a a Python!")</code></pre>
+                        </div>
+                        <button onclick="runActivity4()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition-colors">
+                            ▶️ Ejecutar Ejemplo
+                        </button>
+                        <div id="output4" class="mt-4 p-3 bg-gray-100 rounded-lg hidden"></div>
+                    </div>
+
+                    <!-- Actividad 5 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-xl lg:col-span-2">
+                        <h3 class="text-xl font-semibold text-yellow-600 mb-4">🔍 Actividad 5: Tipos de Datos</h3>
+                        <p class="text-gray-700 mb-4">Identifica el tipo de diferentes valores:</p>
+                        <div class="code-block rounded-lg p-4 text-white text-sm mb-4">
+                            <pre><code># Diferentes tipos de datos
+entero = 42
+decimal = 3.14
+texto = "Hola Python"
+booleano = True
+lista = [1, 2, 3]
+
+print(f"42 es de tipo: {type(entero).__name__}")
+print(f"3.14 es de tipo: {type(decimal).__name__}")
+print(f"'Hola Python' es de tipo: {type(texto).__name__}")
+print(f"True es de tipo: {type(booleano).__name__}")
+print(f"[1, 2, 3] es de tipo: {type(lista).__name__}")</code></pre>
+                        </div>
+                        <button onclick="runActivity5()" class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition-colors">
+                            ▶️ Ejecutar Ejemplo
+                        </button>
+                        <div id="output5" class="mt-4 p-3 bg-gray-100 rounded-lg hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n > totalSlides) currentSlide = 1;
+            if (n < 1) currentSlide = totalSlides;
+            
+            const targetSlide = document.getElementById(`slide${currentSlide}`);
+            targetSlide.classList.add('active', 'slide-enter');
+            
+            setTimeout(() => {
+                targetSlide.classList.remove('slide-enter');
+            }, 500);
+            
+            document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // Funciones para las actividades prácticas
+        function runActivity1() {
+            const output = document.getElementById('output1');
+            output.innerHTML = `
+                <div class="font-mono text-sm">
+                    <div class="text-green-600">Salida del programa:</div>
+                    <div>Hola, soy María García y tengo 16 años</div>
+                </div>
+            `;
+            output.classList.remove('hidden');
+        }
+
+        function runActivity2() {
+            const output = document.getElementById('output2');
+            output.innerHTML = `
+                <div class="font-mono text-sm">
+                    <div class="text-green-600">Salida del programa:</div>
+                    <div>15 + 25 = 40</div>
+                </div>
+            `;
+            output.classList.remove('hidden');
+        }
+
+        function runActivity3() {
+            const output = document.getElementById('output3');
+            output.innerHTML = `
+                <div class="font-mono text-sm">
+                    <div class="text-green-600">Salida del programa:</div>
+                    <div>La segunda fruta es: banana</div>
+                    <div>Todas las frutas: ['manzana', 'banana', 'naranja', 'uva', 'kiwi']</div>
+                </div>
+            `;
+            output.classList.remove('hidden');
+        }
+
+        function runActivity4() {
+            const output = document.getElementById('output4');
+            output.innerHTML = `
+                <div class="font-mono text-sm">
+                    <div class="text-green-600">Salida del programa:</div>
+                    <div>¡Hola Ana!</div>
+                    <div>¡Bienvenido/a a Python!</div>
+                </div>
+            `;
+            output.classList.remove('hidden');
+        }
+
+        function runActivity5() {
+            const output = document.getElementById('output5');
+            output.innerHTML = `
+                <div class="font-mono text-sm">
+                    <div class="text-green-600">Salida del programa:</div>
+                    <div>42 es de tipo: int</div>
+                    <div>3.14 es de tipo: float</div>
+                    <div>'Hola Python' es de tipo: str</div>
+                    <div>True es de tipo: bool</div>
+                    <div>[1, 2, 3] es de tipo: list</div>
+                </div>
+            `;
+            output.classList.remove('hidden');
+        }
+
+        // Inicializar
+        showSlide(1);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'983394577599a570',t:'MTc1ODU2Mjc0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
